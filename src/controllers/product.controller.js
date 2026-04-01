@@ -4,12 +4,10 @@ export const getAllProducts = async (req, res) => {
   const {
     page = 1,
     limit = 10,
-    search = "",
-    category,
-    minPrice = 4000,
+    search,
+    minPrice,
     maxPrice,
     sortBy,
-    sortOrder = "asc",
   } = req.query;
 
   const pageNum = Number(page);
@@ -24,24 +22,16 @@ export const getAllProducts = async (req, res) => {
     ];
   }
 
-  if (category) {
-    filters.category = category;
-  }
-
   if (minPrice || maxPrice) {
     filters.price = {};
     if (minPrice) filters.price.$gte = Number(minPrice);
     if (maxPrice) filters.price.$lte = Number(maxPrice);
   }
 
-  const sort = {
-    [sortBy]: sortOrder === "asc" ? 1 : -1,
-  };
-
   const totalItems = await Product.countDocuments(filters);
 
   const products = await Product.find(filters)
-    .sort(sort)
+    .sort(sortBy)
     .skip((pageNum - 1) * limitNum)
     .limit(limitNum);
 

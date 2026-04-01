@@ -22,11 +22,16 @@ const ProductSchema = new mongoose.Schema(
     },
     rating: {
       type: mongoose.SchemaTypes.Number,
-      min: 0,
+      min: 1,
       max: 5,
+      default: 1,
     },
     manfactured_year: {
       type: mongoose.SchemaTypes.Date,
+    },
+    category: {
+      type: mongoose.SchemaTypes.ObjectId,
+      ref: "Category",
     },
   },
   {
